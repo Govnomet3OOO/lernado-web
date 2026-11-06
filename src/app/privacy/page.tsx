@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: `Privacy Policy for the ${product.name} mobile app (${product.packageName}).`,
 };
 
-const lastUpdatedLabel = "Last updated October 5, 2026";
+const lastUpdatedLabel = "Last updated November 6, 2026";
 
 export default function LernadoPrivacyPage() {
   const sections: LegalSection[] = [
@@ -38,8 +38,8 @@ export default function LernadoPrivacyPage() {
         <p>
           This policy describes how we collect, use, and share information when
           you use the {product.name} app ({product.tagline}). The website at{" "}
-          {site.host} is a static site and does not use advertising or analytics
-          cookies.
+          {site.host} uses Cloudflare Web Analytics to measure visits and page
+          performance without analytics cookies.
         </p>
       ),
     },
@@ -61,10 +61,11 @@ export default function LernadoPrivacyPage() {
               your Google account has one.
             </li>
             <li>
-              <strong>Future purchase data:</strong> when paid features launch,
-              whether you have an active paid plan and when it expires. Purchases
-              are unavailable during closed testing. Card numbers and billing
-              addresses will go to the store or payment provider, not to us.
+              <strong>Subscription data:</strong> when you use purchase or restore
+              features, your account identifier, purchase and transaction identifiers,
+              subscription status, and expiry dates are processed by Google Play
+              and RevenueCat to verify access. We do not receive your card number
+              or billing address.
             </li>
             <li>
               <strong>Learning data:</strong> progress, XP, streaks, daily
@@ -74,22 +75,65 @@ export default function LernadoPrivacyPage() {
             </li>
             <li>
               <strong>User content for AI:</strong> words, translations,
-              sentences, and dialog replies you submit to AI features.
+              sentences, dialog replies and conversation history, and relevant card
+              definitions and examples sent to OpenAI to provide AI features.
             </li>
             <li>
               <strong>Dictionary lookups:</strong> the word you look up is sent
               to third-party dictionary services. Your account is not attached
-              to those requests.
+              to those requests. Because these requests come from your device,
+              the dictionary service also receives network information such as your IP address.
             </li>
             <li>
               <strong>Technical data:</strong> app version, build number,
-              operating system version, and filtered error stack traces used to
+              operating system version, Android API level, limited manufacturer
+              information for Huawei/Honor devices, and filtered error stack traces used to
               investigate crashes and app freezes. Our Sentry configuration
               removes account identifiers, learner text, authentication tokens,
               and request bodies from error reports. We do not enable session
               replay, screenshots, or advertising tracking.
             </li>
+            <li><strong>Reports and support:</strong> your email, account identifier,
+              comments, selected reasons, and relevant card, translation, language,
+              app-version and screen details when you report a card or contact us.</li>
+            <li><strong>Security and deletion requests:</strong> we process IP addresses,
+              hashes of IP addresses and email addresses, request counters and timestamps
+              to limit abuse. The deletion form also processes your email, confirmation
+              code and selected reasons. Hashing does not make these records anonymous.</li>
           </ul>
+        </>
+      ),
+    },
+    {
+      id: "analytics",
+      title: "App activity and AI analytics",
+      content: (
+        <>
+          <p>In app builds with product analytics enabled, we use PostHog to see
+          which features learners use. For example, it records the time you
+          start or finish a training session, select or download a dictionary,
+          start or complete a purchase, or submit feedback. The event can include
+          the training mode, type of dictionary, selected plan or feedback category.
+          Signed-in activity is linked to an account ID. We omit email addresses,
+          display names, feedback messages and personal dictionary contents from
+          these events.</p>
+          <p>When an AI feature calls the model, our server also sends PostHog
+          the feature and model used, response time, token counts when available,
+          and technical status or error category. Signed-in requests use the
+          account ID. Demo requests use a random request ID. For learners,
+          these records contain no exercise text, dialogue or model reply.
+          Only successful calls from the developer’s designated test account
+          may include the instructions, messages and reply, so the developer
+          can review the model’s answers. OpenAI still receives the text needed
+          to provide the requested feature.</p>
+          <p>Our PostHog project discards client IP addresses from new events.
+          Some early pilot events contained an IP address before we enabled this
+          setting on November 6, 2026. We do not record sessions or screens in PostHog.</p>
+          <p>To monitor releases and subscriptions, our PostHog warehouse also
+          imports build and submission records from Expo and customer identifiers,
+          subscription events and access entitlements from RevenueCat. Imported
+          customer records may include a country inferred by RevenueCat from the
+          connection IP. These imports are separate from the app’s analytics events.</p>
         </>
       ),
     },
@@ -115,11 +159,6 @@ export default function LernadoPrivacyPage() {
             <li>
               <strong>More sign-in options</strong> besides email and Google.
             </li>
-            <li>
-              <strong>Additional product data</strong> to build and improve
-              features. We would collect it to run the app, never to show you
-              advertising and never to sell.
-            </li>
           </ul>
         </>
       ),
@@ -134,7 +173,7 @@ export default function LernadoPrivacyPage() {
             provide training, dictionaries, translations, sentence checking, and
             mini-dialogs;
           </li>
-          <li>unlock and maintain paid features if purchases become available;</li>
+          <li>verify purchases and provide subscription access;</li>
           <li>operate, maintain, and improve the app;</li>
           <li>
             send you service messages needed to run your account, such as
@@ -182,15 +221,18 @@ export default function LernadoPrivacyPage() {
       id: "payments",
       title: "Payments",
       content: (
-        <p>
-          During closed testing, access is free through the tester activation
-          code; no payment or subscription is created. Purchases are not
-          available in this test version. When paid features launch on Android,
-          payments will be processed by <strong>Google Play</strong>. Google
-          will keep payment details; we will receive the purchase entitlement
-          needed to provide access. We will update this policy if we introduce
-          another payment provider.
-        </p>
+        <>
+          <p>Ordinary closed-test participants receive free Premium access without
+          an activation code or a subscription. This access does not automatically
+          become a paid subscription. Designated purchase-test accounts can use
+          purchase and restore features during testing.</p>
+          <p>When purchases are available to your account, Google Play handles payment
+          and RevenueCat helps verify subscription access using your account identifier
+          and purchase information. Ordinary free closed-test access checks do not
+          require a RevenueCat subscription lookup. Subscription records held by
+          Google Play and RevenueCat are not automatically erased when you delete
+          your Lernado account. Deletion does not cancel store renewals.</p>
+        </>
       ),
     },
     {
@@ -206,9 +248,19 @@ export default function LernadoPrivacyPage() {
               progress, settings, and synchronization records tied to your account.
             </li>
             <li>
-              <strong>Google</strong> — Google Sign-In, future Google Play billing, and
-              Google Gemini, which processes prompts and learner text for card
-              translations, sentence checking, and mini-dialogs.
+              <strong>Google</strong> — Google Sign-In and Google Play purchases,
+              subscription management and payment processing.
+            </li>
+            <li><strong>OpenAI</strong> — prompts, learner text and relevant learning
+              context for translations, sentence checking and mini-dialogs.
+            </li>
+            <li><strong>RevenueCat</strong> — account and purchase identifiers,
+              subscription verification and purchase restoration when those features are used.
+            </li>
+            <li>
+              <strong>PostHog</strong> operates our US-hosted analytics project.
+              The <a href="#analytics">analytics section</a> explains which app,
+              AI and billing records it receives.
             </li>
             <li>
               <strong>Dictionary services</strong> — Wiktionary (Wikimedia),
@@ -220,15 +272,16 @@ export default function LernadoPrivacyPage() {
               these reports in the United States.
             </li>
             <li>
-              <strong>Resend</strong> — service email for website account-deletion
-              codes and notifications to the developer.
+              <strong>Resend</strong> — sign-in and account-deletion emails,
+              deletion notifications and card-report emails to the developer,
+              including the contact details and report content described above.
             </li>
           </ul>
           <p>
             Those providers process data on our behalf, or under their own terms
-            and privacy policies for the part of the service they run. They are
-            not allowed to sell your data or use it for their own marketing to
-            you.
+            and privacy policies for the part of the service they run. Independent
+            dictionary services handle direct requests under their own policies.
+            We do not provide personal data to these services for advertising.
           </p>
         </>
       ),
@@ -274,44 +327,66 @@ export default function LernadoPrivacyPage() {
       id: "retention",
       title: "Retention",
       content: (
-        <p>
-          Account and synced learning data are kept until you delete your
-          account. Local data remains until you clear it, delete the account
-          from that device, or uninstall. AI providers process prompts to
-          generate a response. Filtered diagnostics and operational
-          provider logs follow the retention periods configured for those
-          services. Backups are kept for no more than 30 days. Correspondence
-          about an account-deletion request is kept for no more than 90 days
-          after the request is completed. Purchase records, when purchases
-          become available, may be kept longer where the law requires it.
-        </p>
+        <>
+          <p>We keep your account and synced learning data until account deletion.
+          Local copies remain until cleared on the device. Our retention policy
+          requires operator-managed database backups to be removed within 30 days
+          of the original snapshot and deletion-request correspondence within
+          90 days of each message. Backup cleanup is manual. A review on November 4,
+          2026 identified older backup copies whose cleanup has not yet been completed;
+          the 30-day limit is therefore not currently met for all copies.</p>
+          <p>We request that OpenAI not store responses as retrievable application
+          history. This does not disable its separate abuse-monitoring logs, which
+          may retain content for up to 30 days by default, or longer where legally
+          required. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI data controls</a>.
+          Provider logs and filtered diagnostics are subject to the relevant service
+          settings and policies; we do not promise a verified maximum for every provider.</p>
+          <p>Analytics records are used to investigate feature usage, model
+          performance and billing. Their retention depends on the project settings
+          and deletion requests. Imported billing data is also subject to the
+          source provider’s retention rules. We have not set a single maximum
+          period for all analytics and warehouse data.</p>
+          <p>Security counters and deletion-verification records may outlast a request
+          or account. Code expiry does not itself erase those records. Card reports
+          and support emails may remain while investigating issues and handling follow-up;
+          we have not established a fixed maximum retention period for these records.
+          Purchase records can remain with Google Play and RevenueCat for subscription
+          administration, restoration and applicable legal obligations.</p>
+        </>
       ),
     },
     {
       id: "deletion",
       title: "Account deletion",
       content: (
-        <p>
-          You can delete your account in the app, or on the{" "}
-          <Link href={product.deleteAccountHref}>account deletion page</Link>{" "}
-          at {site.host}. That removes your authentication account and related
-          server records we control, and clears local learning data on that
-          device if you delete from the app. The website form confirms your
-          email with a one-time code, then asks why you are leaving. The survey
-          database stores those answers without your email or account id.
-          A deletion notification sent to the developer includes the account
-          email, account id, and selected reasons. Copies of that correspondence
-          may remain for up to 90 days after the request is completed; backup
-          copies may remain for up to 30 days after the live account is removed.
-          Card-error reports may remain after the account link is removed;
-          avoid including personal information in report comments.
-          Deleting on the website does not directly erase an offline device;
-          clear its app data or uninstall to remove its local copy. You can also
-          email{" "}
-          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
-          After deletion you can register again with the same email if you
-          choose.
-        </p>
+        <>
+          <p>You can delete your account in the app or on our
+          {" "}<Link href={product.deleteAccountHref}>account deletion page</Link>.
+          This removes your authentication account and associated live account,
+          learning and personal-dictionary records. In-app deletion also attempts
+          to clear local learning data on that device. If local cleanup fails, or
+          you delete through the website, clear app data or uninstall to remove
+          remaining local copies, including those on offline devices.</p>
+          <p>The website verifies your email with a one-time code and currently
+          requires a deletion reason. Survey answers are stored without your email
+          or account identifier in the survey database, but the developer receives
+          a notification containing both identifiers and your selected reasons.
+          Card reports can remain with their database account link removed; emailed
+          copies can still contain your email and report content. Backup, correspondence,
+          security and billing retention exceptions are described above.</p>
+          <p>For removal of account-linked analytics, use the account deletion
+          page or contact <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          {" "}from your account email. The developer uses the account identifier
+          to locate the PostHog profile, related events and AI records, and reviews
+          imported billing records with their source. This requires a separate
+          operator step. Removing analytics records takes time after a request.
+          Store or billing records may still be needed for subscription management
+          or legal obligations.</p>
+          <p>Deleting your account does not cancel a Google Play subscription.
+          Manage cancellation in Google Play. You may register again with the same
+          email and use purchase restoration where available. For deletion assistance,
+          email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+        </>
       ),
     },
     {
