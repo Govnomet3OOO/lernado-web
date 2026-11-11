@@ -24,14 +24,8 @@ export const metadata: Metadata = {
 };
 
 function Mark({ children }: { children: ReactNode }) {
-  return <strong className="font-semibold text-accent">{children}</strong>;
+  return <strong className="font-semibold text-accent-text">{children}</strong>;
 }
-
-const stepFrames = [
-  "border-[#22e7ff]",
-  "border-[#ff3df2]",
-  "border-[#c8ff3d]",
-];
 
 const steps: {
   title: string;
@@ -115,20 +109,20 @@ export default function LernadoClosedTestPage() {
       <p className="pt-8">
         <Link
           href={product.href}
-          className="text-sm font-semibold text-muted transition-colors hover:text-primary"
+          className="text-sm font-semibold text-muted transition-colors hover:text-accent-text"
         >
           {product.name}
         </Link>
       </p>
 
       <header className="pt-14 sm:pt-16">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-text">
           Android, ahead of the public release
         </p>
         <h1 className="mt-4 text-[44px] font-extrabold leading-[0.95] tracking-[-0.06em] text-foreground sm:text-6xl">
           Join the closed test
         </h1>
-        <div className="mt-4 h-[3px] w-9 rounded-sm bg-primary/70" />
+        <div className="mt-4 h-[3px] w-9 rounded-sm bg-accent/70" />
         <p className="mt-6 text-base leading-7 text-muted">
           The test build is free. Nothing to pay, and no subscription starts
           when you join.
@@ -143,9 +137,9 @@ export default function LernadoClosedTestPage() {
         {steps.map((step, index) => (
           <li
             key={step.title}
-            className={`flex flex-col rounded-2xl border bg-card p-5 ${stepFrames[index]}`}
+            className="flex flex-col rounded-2xl border border-line bg-card p-5"
           >
-            <span className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-accent">
+            <span className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-accent-text">
               {index + 1}
             </span>
             <h2 className="mt-4 text-lg font-bold tracking-[-0.03em] text-foreground">
@@ -199,7 +193,7 @@ export default function LernadoClosedTestPage() {
               Write to me at{" "}
               <a
                 href={`mailto:${site.contactEmail}`}
-                className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 transition-colors hover:text-primary"
+                className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-text"
               >
                 {site.contactEmail}
               </a>

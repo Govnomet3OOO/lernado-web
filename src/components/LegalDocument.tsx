@@ -22,7 +22,7 @@ export function LegalDocument({
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-12 sm:py-16">
       <header className="mb-10">
-        <p className="mb-3 text-sm font-medium text-accent">{lastUpdated}</p>
+        <p className="mb-3 text-sm font-medium text-accent-text">{lastUpdated}</p>
         <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-[2.15rem]">
           {title}
         </h1>
@@ -45,7 +45,7 @@ export function LegalDocument({
             <li key={section.id}>
               <a
                 href={`#${section.id}`}
-                className="text-muted transition-colors hover:text-accent"
+                className="text-muted transition-colors hover:text-accent-text"
               >
                 {index + 1}. {section.title}
               </a>
@@ -64,7 +64,7 @@ export function LegalDocument({
             <h2 className="mb-3 text-lg font-semibold tracking-tight text-foreground">
               {index + 1}. {section.title}
             </h2>
-            <div className="space-y-3 text-[15px] leading-7 text-muted [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-foreground [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
+            <div className="space-y-3 text-[15px] leading-7 text-muted [&_a]:text-accent-text [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-foreground [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
               {section.content}
             </div>
           </section>

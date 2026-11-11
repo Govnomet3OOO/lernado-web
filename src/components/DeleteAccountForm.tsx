@@ -184,7 +184,7 @@ export function DeleteAccountForm() {
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-muted">
             <button
               type="button"
-              className="transition-colors hover:text-primary disabled:opacity-55"
+              className="transition-colors hover:text-accent-text disabled:opacity-55"
               disabled={busy}
               onClick={() => {
                 setError(null);
@@ -195,7 +195,7 @@ export function DeleteAccountForm() {
             </button>
             <button
               type="button"
-              className="transition-colors hover:text-primary disabled:opacity-55"
+              className="transition-colors hover:text-accent-text disabled:opacity-55"
               disabled={busy}
               onClick={() => {
                 void sendCode();
@@ -261,7 +261,7 @@ export function DeleteAccountForm() {
       ) : null}
 
       {error ? (
-        <p className="mt-4 text-sm leading-5 text-[#f87171]" role="alert">
+        <p className="mt-4 text-sm leading-5 text-error" role="alert">
           {error}
         </p>
       ) : null}

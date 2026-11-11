@@ -20,7 +20,7 @@ export default function LernadoDeleteAccountPage() {
       <p>
         <Link
           href={product.href}
-          className="text-sm font-semibold text-muted transition-colors hover:text-primary"
+          className="text-sm font-semibold text-muted transition-colors hover:text-accent-text"
         >
           {product.name}
         </Link>
@@ -30,7 +30,7 @@ export default function LernadoDeleteAccountPage() {
         <h1 className="text-[44px] font-extrabold leading-none tracking-[-0.06em] text-foreground">
           Delete account
         </h1>
-        <div className="mt-3.5 h-[3px] w-9 rounded-sm bg-primary/70" />
+        <div className="mt-3.5 h-[3px] w-9 rounded-sm bg-accent/70" />
         <p className="mt-3 max-w-sm text-base leading-[22px] text-muted">
           Confirm the email on your {product.name} account, enter the code we
           send, then permanently delete the account, synced learning progress,
@@ -38,7 +38,7 @@ export default function LernadoDeleteAccountPage() {
           correspondence may remain as described in our Privacy Policy, including
           the current backup-cleanup exception. To remove a local copy on an offline device, clear the
           app data or uninstall. See our{" "}
-          <Link href={product.privacyHref} className="underline hover:text-primary">
+          <Link href={product.privacyHref} className="underline hover:text-accent-text">
             Privacy Policy
           </Link>{" "}
           for details.
@@ -53,7 +53,7 @@ export default function LernadoDeleteAccountPage() {
         Questions:{" "}
         <a
           href={`mailto:${site.contactEmail}`}
-          className="font-semibold text-muted transition-colors hover:text-primary"
+          className="font-semibold text-muted transition-colors hover:text-accent-text"
         >
           {site.contactEmail}
         </a>

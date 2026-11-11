@@ -7,7 +7,7 @@ import { paths, site } from "../lib/site";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 border-b border-line/80 bg-background/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-10 border-b border-line bg-card/90 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5">
         <Link
           href={paths.home}

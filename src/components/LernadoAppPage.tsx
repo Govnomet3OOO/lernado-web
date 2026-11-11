@@ -20,7 +20,7 @@ export function LernadoAppPage() {
   return (
     <div className="relative mx-auto w-full max-w-3xl px-5 pb-24">
       <section className="mx-auto max-w-xl pt-14 text-center sm:pt-16">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-text">
           {product.tagline}
         </p>
         <div className="mt-6 flex items-center justify-center gap-4 text-left">
@@ -30,7 +30,7 @@ export function LernadoAppPage() {
             width={1024}
             height={1024}
             loading="eager"
-            className="size-20 shrink-0 rounded-[18px]"
+            className="size-20 shrink-0 -translate-y-4 rounded-[18px] sm:-translate-y-2.5"
             aria-hidden="true"
           />
           <div>
@@ -40,7 +40,7 @@ export function LernadoAppPage() {
             <h1 className="mt-1.5 text-[44px] font-extrabold leading-none tracking-[-0.06em] text-foreground sm:text-6xl">
               {product.name}
             </h1>
-            <div className="mt-3.5 h-[3px] w-9 rounded-sm bg-primary/70" />
+            <div className="mt-3.5 h-[3px] w-9 rounded-sm bg-accent/70" />
           </div>
         </div>
         <p className="mt-3 text-[17px] font-semibold leading-snug text-foreground">
@@ -55,7 +55,7 @@ export function LernadoAppPage() {
           <p className="mt-5 text-sm text-muted">
             <Link
               href={product.testHref}
-              className="font-semibold text-accent transition-colors hover:text-primary"
+              className="font-semibold text-accent-text transition-colors hover:text-foreground"
             >
               Join the closed test
             </Link>
@@ -70,7 +70,7 @@ export function LernadoAppPage() {
       </p>
 
       <section className="mt-16 border-t border-line pt-14 sm:mt-20 sm:pt-16">
-        <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+        <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-accent-text">
           What you come back to
         </h2>
         <p className="mt-3 max-w-md text-base leading-7 text-muted">
@@ -83,7 +83,7 @@ export function LernadoAppPage() {
               key={feature.title}
               className="rounded-2xl border border-line bg-card p-5 transition-colors hover:border-accent/40"
             >
-              <div className="text-accent">{featureMarks[feature.title]}</div>
+              <div className="text-accent-text">{featureMarks[feature.title]}</div>
               <h3 className="mt-4 text-[15px] font-semibold tracking-tight text-foreground">
                 {feature.title}
               </h3>
@@ -106,7 +106,7 @@ export function LernadoAppPage() {
           <p className="mt-5 text-sm text-muted">
             <Link
               href={product.testHref}
-              className="font-semibold text-accent transition-colors hover:text-primary"
+              className="font-semibold text-accent-text transition-colors hover:text-foreground"
             >
               Join the closed test
             </Link>
@@ -120,20 +120,20 @@ export function LernadoAppPage() {
       >
         <Link
           href={product.termsHref}
-          className="transition-colors hover:text-primary"
+          className="transition-colors hover:text-accent-text"
         >
           Terms of Use
         </Link>
         <Link
           href={product.privacyHref}
-          className="transition-colors hover:text-primary"
+          className="transition-colors hover:text-accent-text"
         >
           Privacy Policy
         </Link>
         {product.testHref ? (
           <Link
             href={product.testHref}
-            className="transition-colors hover:text-primary"
+            className="transition-colors hover:text-accent-text"
           >
             Closed test
           </Link>
@@ -141,7 +141,7 @@ export function LernadoAppPage() {
         {product.deleteAccountHref ? (
           <Link
             href={product.deleteAccountHref}
-            className="transition-colors hover:text-primary"
+            className="transition-colors hover:text-accent-text"
           >
             Delete account
           </Link>
