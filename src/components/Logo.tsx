@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type LogoProps = {
   className?: string;
   src?: string;
@@ -12,11 +14,12 @@ export function Logo({
   height = 157,
 }: LogoProps) {
   return (
-    <img
+    <Image
       src={src}
       alt=""
       width={width}
       height={height}
+      loading="eager"
       className={["block", className].filter(Boolean).join(" ")}
       aria-hidden="true"
     />

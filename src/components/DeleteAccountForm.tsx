@@ -102,8 +102,8 @@ export function DeleteAccountForm() {
         <p className="mt-2 text-base leading-[22px] text-muted">
           The Lernado account for {email} and the server records tied to it are
           removed from the live service. To remove any remaining local copy on
-          a phone, clear the app data or uninstall. Backup copies may remain for
-          up to 30 days and correspondence about this request for up to 90 days.
+          a phone, clear the app data or uninstall. Backup copies and correspondence may remain as described in the
+          Privacy Policy, including the current backup-cleanup exception.
         </p>
       </div>
     );
@@ -222,8 +222,8 @@ export function DeleteAccountForm() {
               Why are you deleting your account?
             </legend>
             <p className="mt-1.5 text-sm leading-5 text-muted">
-              Choose every option that applies. This is not linked to your
-              email after deletion.
+              Choose every option that applies. Survey records omit your email,
+              but a notification to the developer includes your email and reasons.
             </p>
             <div className="mt-4 space-y-2">
               {deletionReasons.map((reason) => {

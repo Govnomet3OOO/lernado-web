@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:app": "wrangler dev --config wrangler.app.jsonc",
     "build": "next build",
+    "deploy:app": "wrangler deploy --config wrangler.app.jsonc",
     "start": "next start",
     "lint": "eslint"
   },
@@ -21,6 +23,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.151.0"
   }
 }

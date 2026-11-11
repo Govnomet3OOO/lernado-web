@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 
 import { SiteFooter } from "../components/SiteFooter";
@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  manifest: "/site.webmanifest",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1C5FB2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,6 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} h-full antialiased`}
     >
       <head>
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="isolate flex min-h-full flex-col font-sans">

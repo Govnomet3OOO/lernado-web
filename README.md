@@ -1,5 +1,41 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## App subdomain placeholder
+
+`app-placeholder/` is a standalone static page for **https://app.lernado.co/**.
+It uses the app's light and dark palettes and follows the visitor's system theme.
+No application code, sign-in, or user data is included.
+
+Run the local preview with:
+
+```bash
+npm run dev:app
+```
+
+Publish it to the separate Cloudflare Worker `lernado-app` with:
+
+```bash
+npx wrangler login
+npm run deploy:app
+```
+
+`wrangler.app.jsonc` binds the custom domain `app.lernado.co` and serves only
+`app-placeholder/`; the main website still uses `wrangler.jsonc` and `out/`.
+The Cloudflare account must have access to the `lernado.co` zone. No Next.js
+build is needed for the placeholder. Replace this separate deployment with the
+web application when it is ready.
+
+## Google Play artwork
+
+The original full-color horizontal Google Play lockups in `public/brand/` come
+from the **Google Play Logos** folder in the official
+[Google Play asset package](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/).
+The files are unchanged copies of `lockup_Google_Play_RGB_color_horizontal_260x53px.png`
+and `lockup_Google_Play_RGB_color_reverse_horizontal_260x53px.png`, renamed for
+light and dark themes. They are displayed proportionally without color filters.
+Keep the wordmark and prism together, with clear space at least one icon height
+on every side. The separate “Coming soon” caption is not part of the artwork.
+
 ## Getting Started
 
 First, run the development server:

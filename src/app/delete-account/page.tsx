@@ -34,9 +34,9 @@ export default function LernadoDeleteAccountPage() {
         <p className="mt-3 max-w-sm text-base leading-[22px] text-muted">
           Confirm the email on your {product.name} account, enter the code we
           send, then permanently delete the account, synced learning progress,
-          and personal dictionaries from the live service. Backups may remain
-          for up to 30 days, and correspondence about the completed request for
-          up to 90 days. To remove a local copy on an offline device, clear the
+          and personal dictionaries from the live service. Backup copies and
+          correspondence may remain as described in our Privacy Policy, including
+          the current backup-cleanup exception. To remove a local copy on an offline device, clear the
           app data or uninstall. See our{" "}
           <Link href={product.privacyHref} className="underline hover:text-primary">
             Privacy Policy

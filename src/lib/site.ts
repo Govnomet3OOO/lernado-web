@@ -5,10 +5,10 @@ export const site = {
     "Learn English vocabulary with short daily sessions, personal dictionaries, and practice that checks your sentences.",
   host: "lernado.co",
   url: "https://lernado.co",
-  operator: "the developer of Lernado, an individual based in the United States",
+  operator: "Dmitrii Demin, an individual based in Illinois, United States",
   contactEmail: "hello@lernado.co",
   governingLaw:
-    "the laws of the United States and of the state in which the developer resides",
+    "the laws of the State of Illinois and applicable United States federal law",
   lastUpdated: "October 5, 2026",
   copyrightYear: 2026,
 } as const;

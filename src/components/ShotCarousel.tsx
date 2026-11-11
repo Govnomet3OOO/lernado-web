@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode, type RefObject } from "react";
 
 const shots = [
   {
@@ -39,7 +39,7 @@ const shots = [
 export function ShotCarousel() {
   const [index, setIndex] = useState(0);
   const dragX = useRef<number | null>(null);
-  const swiped = useRef(false);
+  const swipedRef = useRef(false);
   const shot = shots[index];
   const previous = shots[(index + shots.length - 1) % shots.length];
   const next = shots[(index + 1) % shots.length];
@@ -66,7 +66,7 @@ export function ShotCarousel() {
           dragX.current = null;
           if (Math.abs(delta) < 48) return;
           if ((event.target as HTMLElement).closest("[data-wing]")) {
-            swiped.current = true;
+            swipedRef.current = true;
           }
           go(index + (delta < 0 ? 1 : -1));
         }}
@@ -77,7 +77,7 @@ export function ShotCarousel() {
         <WingShot
           shot={previous}
           side="left"
-          swiped={swiped}
+          swipedRef={swipedRef}
           onSelect={() => go(index - 1)}
         />
         <div className="relative z-10 mx-auto w-[15rem] sm:w-[17rem]">
@@ -98,7 +98,7 @@ export function ShotCarousel() {
         <WingShot
           shot={next}
           side="right"
-          swiped={swiped}
+          swipedRef={swipedRef}
           onSelect={() => go(index + 1)}
         />
       </div>
@@ -141,12 +141,12 @@ export function ShotCarousel() {
 function WingShot({
   shot,
   side,
-  swiped,
+  swipedRef,
   onSelect,
 }: {
   shot: (typeof shots)[number];
   side: "left" | "right";
-  swiped: { current: boolean };
+  swipedRef: RefObject<boolean>;
   onSelect: () => void;
 }) {
   return (
@@ -155,8 +155,8 @@ function WingShot({
       data-wing={side}
       aria-label={shot.title}
       onClick={() => {
-        if (swiped.current) {
-          swiped.current = false;
+        if (swipedRef.current) {
+          swipedRef.current = false;
           return;
         }
         onSelect();

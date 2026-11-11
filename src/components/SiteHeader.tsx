@@ -15,9 +15,9 @@ export function SiteHeader() {
           className="flex items-center text-foreground"
         >
           <Logo
-            src="/logo-mark.png"
-            width={52}
-            height={150}
+            src="/lernado-mark.svg"
+            width={713}
+            height={1402}
             className="h-8 w-auto"
           />
         </Link>

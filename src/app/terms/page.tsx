@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: `Terms of Use for the ${product.name} mobile app (${product.packageName}).`,
 };
 
-const lastUpdatedLabel = "Last updated October 5, 2026";
+const lastUpdatedLabel = "Last updated November 4, 2026";
 
 export default function LernadoTermsPage() {
   const sections: LegalSection[] = [
@@ -107,7 +107,7 @@ export default function LernadoTermsPage() {
       title: "AI features",
       content: (
         <p>
-          The app uses artificial intelligence, including Google Gemini, to
+          The app uses artificial intelligence, provided by OpenAI, to
           translate vocabulary cards, check sentences, and run mini-dialogs. AI
           output can be incomplete, inaccurate, or inappropriate. It is not a
           substitute for a teacher, examiner, or professional advice. You are
@@ -121,8 +121,8 @@ export default function LernadoTermsPage() {
       content: (
         <>
           <p>
-            You may add words, translations, example sentences, a display name,
-            and a profile picture. You retain any rights you have in that
+            You may add words, translations, example sentences and a display name.
+            Your sign-in provider may also supply a profile picture. You retain any rights you have in that
             content, and you must have the right to use anything you upload. You
             grant us a worldwide, non-exclusive license to host, process, and
             transmit it as needed to operate the app, including sending relevant
@@ -144,20 +144,24 @@ export default function LernadoTermsPage() {
       content: (
         <>
           <p>
-            During closed testing, tester-code access is free. Activating it
-            does not create a payment, trial subscription, or automatic renewal.
-            Purchases are unavailable in this test version. Tester access may
-            end or change when testing ends; we will not charge you automatically.
+            Ordinary closed-test participants receive free Premium access without
+            an activation code, payment or subscription. Designated purchase-test
+            accounts may use checkout during testing. Free tester access may end
+            or change when testing ends; it does not automatically become paid access.
           </p>
           <p>
-            The app is free to install. After testing, some features may require a one-time
-            purchase or a subscription. We show the price and what you get
-            before you pay, and a subscription renews until you cancel it.
+            The app is free to install. When paid access is enabled, Premium is
+            offered through monthly or annual subscriptions. An eligible annual
+            plan may include a seven-day trial. The store shows the applicable
+            price, billing period, trial eligibility and renewal terms before
+            confirmation. Subscriptions renew unless canceled under the store terms;
+            cancel a trial before its displayed deadline to avoid the next charge.
           </p>
           <p>
             Purchases made on Android are processed by{" "}
             <strong>Google Play</strong>, and Google&apos;s payment, renewal,
-            and refund rules apply in addition to these Terms. Cancel or manage
+            and refund rules apply in addition to these Terms. RevenueCat helps
+            verify subscription access and restore purchases. Cancel or manage
             a subscription in your Google Play account. If we later sell through
             other stores or payment providers, that provider&apos;s rules will
             apply to those purchases.
@@ -203,8 +207,9 @@ export default function LernadoTermsPage() {
           without warranties of any kind, express or implied, including
           merchantability, fitness for a particular purpose, and
           non-infringement. We do not warrant uninterrupted or error-free
-          operation, or that your vocabulary progress will meet any particular
-          result.
+          operation or that you will achieve any particular learning outcome.
+          Nothing in these Terms excludes or limits consumer rights or liabilities
+          that cannot be excluded or limited under applicable law.
         </p>
       ),
     },
@@ -247,8 +252,10 @@ export default function LernadoTermsPage() {
       content: (
         <p>
           We may update these Terms. We will post the new version on this page
-          and update the &quot;Last updated&quot; date. Continued use after the
-          effective date means you accept the revised Terms.
+          and identify when changes take effect. Unless a later date is stated,
+          the displayed update date is the effective date. For material changes,
+          we will provide notice and obtain agreement where required by applicable
+          law. Continued use indicates acceptance only to the extent permitted by law.
         </p>
       ),
     },

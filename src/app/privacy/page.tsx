@@ -23,8 +23,7 @@ export default function LernadoPrivacyPage() {
       title: "Who we are",
       content: (
         <p>
-          The {product.name} app is made and operated by {site.operator}. There
-          is no company behind it. Company website:{" "}
+          The {product.name} app is made and operated by {site.operator}. Website:{" "}
           <a href={site.url}>{site.host}</a>. Contact:{" "}
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
           Android package name: <strong>{product.packageName}</strong>.
@@ -35,12 +34,11 @@ export default function LernadoPrivacyPage() {
       id: "scope",
       title: "Scope",
       content: (
-        <p>
-          This policy describes how we collect, use, and share information when
-          you use the {product.name} app ({product.tagline}). The website at{" "}
-          {site.host} uses Cloudflare Web Analytics to measure visits and page
-          performance without analytics cookies.
-        </p>
+        <>
+          <p>This policy covers the {product.name} app ({product.tagline}),
+          our website account-deletion form, and related support communications.
+          Our website uses Cloudflare Web Analytics to measure visits and page performance without analytics cookies.</p>
+        </>
       ),
     },
     {
@@ -145,7 +143,7 @@ export default function LernadoPrivacyPage() {
           <p>
             The app is still growing. We may add the features below. When we do,
             we will update this policy and the &quot;Last updated&quot; date
-            before or when the feature ships.
+            before new collection or sharing begins, with additional notice or consent where required.
           </p>
           <ul>
             <li>
@@ -173,14 +171,38 @@ export default function LernadoPrivacyPage() {
             provide training, dictionaries, translations, sentence checking, and
             mini-dialogs;
           </li>
-          <li>verify purchases and provide subscription access;</li>
-          <li>operate, maintain, and improve the app;</li>
+          <li>verify subscriptions and provide the access available to your account;</li>
+          <li>operate, maintain, and improve the app, enforce usage limits, and prevent abuse;</li>
           <li>
             send you service messages needed to run your account, such as
             sign-in codes;
           </li>
           <li>respond to support and account-deletion requests.</li>
         </ul>
+      ),
+    },
+    {
+      id: "legal-bases",
+      title: "Legal bases",
+      content: (
+        <p>Where data-protection law requires a legal basis, we process account,
+        learning and subscription data as necessary to provide the service you request.
+        We rely on legitimate interests for proportionate security, abuse prevention,
+        troubleshooting and support, subject to your rights. We also process data
+        where necessary to meet legal obligations. Where consent is required for an
+        optional activity, we must obtain it before that activity begins.</p>
+      ),
+    },
+    {
+      id: "security",
+      title: "Data security",
+      content: (
+        <p>App and website requests to our services use HTTPS. Authentication and
+        access controls restrict access to account records, and server credentials
+        are kept out of the app. Diagnostic reports are filtered to remove learner
+        content and authentication information. Local learning data remains on your
+        device, so protect access to it. No transmission or storage method is
+        guaranteed completely secure.</p>
       ),
     },
     {
@@ -317,9 +339,8 @@ export default function LernadoPrivacyPage() {
       content: (
         <p>
           We do not sell your personal information. We share data with the
-          service providers above to operate the app, with other learners only
-          through features you can see, and with authorities if the law requires
-          it.
+          service providers above to operate the app, and with authorities if the law requires it. Social sharing is not
+          currently enabled.
         </p>
       ),
     },
@@ -404,12 +425,13 @@ export default function LernadoPrivacyPage() {
       id: "international",
       title: "International processing",
       content: (
-        <p>
-          We are based in the United States, and our providers may process data
-          in the United States and other countries. By using the app you
-          understand that your information may be transferred and processed
-          outside your country, where privacy laws may differ.
-        </p>
+        <>
+          <p>The developer is based in Illinois, United States. Our backend project
+          is hosted in the European Union; other providers may process data in the
+          United States and other countries. Protections may differ by country.
+          Contact us for information about the safeguards applicable to a particular
+          transfer. Using the app does not waive your statutory privacy rights.</p>
+        </>
       ),
     },
     {
@@ -418,7 +440,10 @@ export default function LernadoPrivacyPage() {
       content: (
         <p>
           Depending on where you live, you may have rights to access, correct,
-          or delete personal data, or to object to certain processing. Contact
+          or delete personal data, receive a portable copy, restrict processing,
+          or object to processing based on legitimate interests. Where processing
+          relies on consent, you may withdraw it without affecting earlier lawful
+          processing. You may also complain to your local data-protection authority. Contact
           us at{" "}
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. You
           can also delete your account in the app or on the{" "}
@@ -456,9 +481,8 @@ export default function LernadoPrivacyPage() {
       lastUpdated={lastUpdatedLabel}
       intro={
         <p>
-          This policy applies to the {product.name} app ({product.tagline}) for
-          Google Play Data safety disclosures and in-app use. Other Lernado
-          products may have their own policies. Related terms are in the{" "}
+          This policy explains how {product.name} handles your information.
+          Related terms are in the{" "}
           <Link href={product.termsHref}>Terms of Use</Link>.
         </p>
       }

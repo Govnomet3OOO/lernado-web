@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -7,7 +8,7 @@ import { products } from "../lib/products";
 const product = products.lernado;
 
 const storeButtonClass =
-  "store-cta inline-flex h-14 w-full cursor-pointer items-center justify-center rounded-[32px] border px-8 text-base font-bold tracking-[-0.02em] select-none sm:w-auto sm:min-w-72";
+  "store-cta inline-flex h-14 w-full cursor-pointer items-center justify-center rounded-[32px] border px-5 text-base font-bold tracking-[-0.02em] select-none sm:w-auto sm:min-w-72";
 
 const featureMarks: Record<string, ReactNode> = {
   "Daily repetitions": <RepeatIcon />,
@@ -23,11 +24,12 @@ export function LernadoAppPage() {
           {product.tagline}
         </p>
         <div className="mt-6 flex items-center justify-center gap-4 text-left">
-          <img
+          <Image
             src="/lernado-icon.png"
             alt=""
             width={1024}
             height={1024}
+            loading="eager"
             className="size-20 shrink-0 rounded-[18px]"
             aria-hidden="true"
           />
@@ -48,9 +50,7 @@ export function LernadoAppPage() {
           Learn words in action — that&apos;s how language stays with you
           forever. Meet the word on a card, then use it in a dialogue.
         </p>
-        <button type="button" className={`${storeButtonClass} mt-8`}>
-          {product.statusLabel}
-        </button>
+        <AppButtons />
         {product.testHref ? (
           <p className="mt-5 text-sm text-muted">
             <Link
@@ -66,7 +66,7 @@ export function LernadoAppPage() {
       <ShotCarousel />
 
       <p className="mx-auto mt-16 max-w-xl text-center text-[26px] font-medium leading-snug tracking-[-0.03em] text-foreground sm:mt-20 sm:text-3xl">
-        A word you have used is a word you keep.
+        Learn words, use them.
       </p>
 
       <section className="mt-16 border-t border-line pt-14 sm:mt-20 sm:pt-16">
@@ -101,9 +101,7 @@ export function LernadoAppPage() {
           Review what is due, meet one word properly, and use it in a sentence
           before you close the app.
         </p>
-        <button type="button" className={`${storeButtonClass} mt-8`}>
-          {product.statusLabel}
-        </button>
+        <AppButtons />
         {product.testHref ? (
           <p className="mt-5 text-sm text-muted">
             <Link
@@ -149,6 +147,55 @@ export function LernadoAppPage() {
           </Link>
         ) : null}
       </nav>
+    </div>
+  );
+}
+
+function AppButtons() {
+  return (
+    <div className="mx-auto mt-8 flex w-full flex-col gap-3 sm:w-72">
+      <a href={product.webHref} className={`${storeButtonClass} web-cta gap-2.5`}>
+        <svg
+          viewBox="0 0 24 24"
+          className="size-5 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M3 9h18" />
+          <path d="M7 6.5h.01M10 6.5h.01" />
+        </svg>
+        Open web app
+      </a>
+      <button
+        type="button"
+        aria-label={product.statusLabel}
+        className={`${storeButtonClass} google-play-cta gap-[18px]`}
+      >
+        <Image
+          src="/brand/google-play-light.png"
+          alt=""
+          width={260}
+          height={53}
+          className="google-play-logo-light h-[18px] w-auto shrink-0"
+          aria-hidden="true"
+        />
+        <Image
+          src="/brand/google-play-dark.png"
+          alt=""
+          width={260}
+          height={53}
+          className="google-play-logo-dark h-[18px] w-auto shrink-0"
+          aria-hidden="true"
+        />
+        <span className="shrink-0 text-xs leading-5 sm:text-sm">
+          Coming soon
+        </span>
+      </button>
     </div>
   );
 }

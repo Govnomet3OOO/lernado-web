@@ -1,0 +1,147 @@
+/* Base colors match vocab-app/src/theme/colors.ts. */
+:root {
+  color-scheme: dark;
+  --background: #060b11;
+  --surface: #0a141d;
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --border: #23354a;
+  --accent: #1c5fb2;
+  --accent-soft: rgba(28, 95, 178, 0.14);
+  --glow: rgba(28, 95, 178, 0.11);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --background: #f4f5f7;
+    --surface: #ffffff;
+    --foreground: #16263b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent-soft: rgba(28, 95, 178, 0.08);
+    --glow: rgba(28, 95, 178, 0.06);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 50% 34%, var(--glow), transparent 55%), var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.header, .footer {
+  width: min(100% - 64px, 1088px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header { min-height: 104px; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.brand-divider { color: var(--border); font-weight: 400; }
+.brand-web { color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+main { display: grid; flex: 1; place-items: center; padding: 48px 24px 80px; }
+.welcome { max-width: 680px; text-align: center; }
+.app-icon-wrap { position: relative; display: inline-flex; margin-bottom: 32px; }
+.app-icon-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  z-index: -1;
+  border-radius: 36px;
+  background: var(--accent-soft);
+  transform: rotate(-10deg);
+}
+.app-icon { display: block; width: 88px; height: 88px; border-radius: 22px; }
+.eyebrow { margin: 0 0 18px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; }
+h1 { margin: 0; font-size: clamp(42px, 7vw, 72px); font-weight: 750; line-height: 1.07; letter-spacing: -0.06em; }
+.description { max-width: 430px; margin: 24px auto 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 52px;
+  margin-top: 32px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+.home-link:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.home-link:active { transform: translateY(0); }
+.footer { min-height: 80px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+.address { letter-spacing: 0.03em; }
+
+@media (max-width: 480px) {
+  .header, .footer { width: calc(100% - 40px); }
+  .header { min-height: 84px; }
+  .brand { gap: 8px; font-size: 20px; }
+  .status { padding: 7px 10px; font-size: 11px; }
+  main { padding: 48px 24px 64px; }
+  .app-icon { width: 76px; height: 76px; border-radius: 20px; }
+  .app-icon-wrap { margin-bottom: 28px; }
+  .eyebrow { font-size: 11px; }
+  .description { font-size: 15px; }
+  .desktop-break { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-link { transition: none; }
+  .home-link:hover { transform: none; }
+}

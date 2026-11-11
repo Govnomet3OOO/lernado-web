@@ -12,6 +12,7 @@ export type Product = {
   tagline?: string;
   description: string;
   href: string;
+  webHref?: string;
   status: ProductStatus;
   statusLabel: string;
   features: readonly ProductFeature[];
@@ -31,6 +32,7 @@ export const products = {
     description:
       "Learn English vocabulary with short daily sessions, personal dictionaries, and practice that checks your sentences.",
     href: "/",
+    webHref: "https://app.lernado.co/",
     status: "coming-soon",
     statusLabel: "Google Play · Coming soon",
     packageName: "com.lernado.vocab",
