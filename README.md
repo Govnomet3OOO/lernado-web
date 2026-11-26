@@ -3,7 +3,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 ## App subdomain placeholder
 
 `app-placeholder/` is a standalone static page for **https://app.lernado.co/**.
-It uses the app's light and dark palettes and follows the visitor's system theme.
+It directs visitors who saved the app subdomain to Lernado on Google Play and follows the visitor's system theme.
 No application code, sign-in, or user data is included.
 
 Run the local preview with:
@@ -27,6 +27,8 @@ web application when it is ready.
 
 ## Google Play artwork
 
+The release page uses the [official English Google Play download badge](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png), stored locally in `public/brand/google-play-badge.png`.
+
 The original full-color horizontal Google Play lockups in `public/brand/` come
 from the **Google Play Logos** folder in the official
 [Google Play asset package](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/).
@@ -34,7 +36,7 @@ The files are unchanged copies of `lockup_Google_Play_RGB_color_horizontal_260x5
 and `lockup_Google_Play_RGB_color_reverse_horizontal_260x53px.png`, renamed for
 light and dark themes. They are displayed proportionally without color filters.
 Keep the wordmark and prism together, with clear space at least one icon height
-on every side. The separate “Coming soon” caption is not part of the artwork.
+on every side.
 
 ## Getting Started
 

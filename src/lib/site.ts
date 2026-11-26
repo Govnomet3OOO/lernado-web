@@ -2,7 +2,7 @@ export const site = {
   name: "Lernado",
   tagline: "Vocabulary Builder",
   description:
-    "Learn English vocabulary with short daily sessions, personal dictionaries, and practice that checks your sentences.",
+    "Build your English vocabulary with Lernado for Android. Learn with flashcards, write your own sentences and practise in short dialogues. Available on Google Play.",
   host: "lernado.co",
   url: "https://lernado.co",
   operator: "Dmitrii Demin, an individual based in Illinois, United States",
