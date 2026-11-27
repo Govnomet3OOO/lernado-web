@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: `Privacy Policy for the ${product.name} mobile app (${product.packageName}).`,
 };
 
-const lastUpdatedLabel = "Last updated November 6, 2026";
+const lastUpdatedLabel = "Last updated November 27, 2026";
 
 export default function LernadoPrivacyPage() {
   const sections: LegalSection[] = [
@@ -112,9 +112,24 @@ export default function LernadoPrivacyPage() {
           start or finish a training session, select or download a dictionary,
           start or complete a purchase, or submit feedback. The event can include
           the training mode, type of dictionary, selected plan or feedback category.
-          Signed-in activity is linked to an account ID. We omit email addresses,
+          For the features listed above, signed-in activity is linked to an account ID. We omit email addresses,
           display names, feedback messages and personal dictionary contents from
           these events.</p>
+          <p>You can choose whether to share app openings and progress through the
+          demo workout with PostHog. This is off until you agree on this device.
+          You can use the demo if you decline and change your choice in the app.</p>
+          <p>Each visit gets a fresh random ID. We record when the app opens and
+          whether this is the first opening counted on this installation since
+          you agreed. For an unfinished demo, a separate random ID groups the
+          steps you reach, such as viewing the word, submitting a sentence or
+          dialogue reply, and completing the workout. We can also tell if the app
+          opens again while that attempt is active. These records contain no
+          exercise text, account ID, email address or permanent device ID.</p>
+          <p>The app stops using the attempt ID for new activity when you complete
+          the demo, withdraw consent, or go seven days without reaching a new
+          step. Withdrawing consent stops future collection for this report and
+          clears unsent events on this device. Events already received by PostHog
+          remain subject to the <a href="#retention">retention rules below</a>.</p>
           <p>When an AI feature calls the model, our server also sends PostHog
           the feature and model used, response time, token counts when available,
           and technical status or error category. Signed-in requests use the
@@ -126,7 +141,7 @@ export default function LernadoPrivacyPage() {
           to provide the requested feature.</p>
           <p>Our PostHog project discards client IP addresses from new events.
           Some early pilot events contained an IP address before we enabled this
-          setting on November 6, 2026. We do not record sessions or screens in PostHog.</p>
+          setting on November 6, 2026. Session replay and screenshots are disabled in PostHog.</p>
           <p>To monitor releases and subscriptions, our PostHog warehouse also
           imports build and submission records from Expo and customer identifiers,
           subscription events and access entitlements from RevenueCat. Imported
