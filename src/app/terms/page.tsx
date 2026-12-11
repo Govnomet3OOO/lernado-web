@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: `Terms of Use for the ${product.name} mobile app (${product.packageName}).`,
 };
 
-const lastUpdatedLabel = "Last updated November 4, 2026";
+const lastUpdatedLabel = "Last updated December 11, 2026";
 
 export default function LernadoTermsPage() {
   const sections: LegalSection[] = [
@@ -107,8 +107,10 @@ export default function LernadoTermsPage() {
       title: "AI features",
       content: (
         <p>
-          The app uses artificial intelligence, provided by OpenAI, to
-          translate vocabulary cards, check sentences, and run mini-dialogs. AI
+          Depending on the selected model, the app uses OpenAI or Xiaomi MiMo to
+          translate vocabulary cards, check sentences, and run mini-dialogs.
+          If you use voice input, AssemblyAI transcribes your recording so
+          you can edit and submit your answer. AI
           output can be incomplete, inaccurate, or inappropriate. It is not a
           substitute for a teacher, examiner, or professional advice. You are
           responsible for how you use that output.
@@ -144,13 +146,15 @@ export default function LernadoTermsPage() {
       content: (
         <>
           <p>
-            Ordinary closed-test participants receive free Premium access without
-            an activation code, payment or subscription. Designated purchase-test
-            accounts may use checkout during testing. Free tester access may end
-            or change when testing ends; it does not automatically become paid access.
+            In version 1.1.0, signed-in Free learners get five AI exercises per
+            account until local midnight. Dictation, grading and explanations for
+            one target-word exercise count together. A mini-dialog and its follow-up
+            turns count as one exercise. Each new card translation counts separately.
+            Opening a saved translation and building a word from letters use no AI
+            allowance. The standalone Check your sentence feature requires Premium.
           </p>
           <p>
-            The app is free to install. When paid access is enabled, Premium is
+            The app is free to install. Premium is
             offered through monthly or annual subscriptions. An eligible annual
             plan may include a seven-day trial. The store shows the applicable
             price, billing period, trial eligibility and renewal terms before

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: `Privacy Policy for the ${product.name} mobile app (${product.packageName}).`,
 };
 
-const lastUpdatedLabel = "Last updated November 27, 2026";
+const lastUpdatedLabel = "Last updated December 11, 2026";
 
 export default function LernadoPrivacyPage() {
   const sections: LegalSection[] = [
@@ -74,7 +74,19 @@ export default function LernadoPrivacyPage() {
             <li>
               <strong>User content for AI:</strong> words, translations,
               sentences, dialog replies and conversation history, and relevant card
-              definitions and examples sent to OpenAI to provide AI features.
+              definitions and examples. Depending on the selected model, our server
+              sends the text needed for your request to OpenAI or Xiaomi MiMo.
+            </li>
+            <li>
+              <strong>Voice input:</strong> if you use the microphone, the app
+              records up to 30 seconds of audio and sends it through our server
+              to AssemblyAI for English transcription. You can edit the resulting
+              text before submitting it as your answer.
+            </li>
+            <li>
+              <strong>Free AI allowance:</strong> we use your account ID, time zone,
+              exercise identifiers and timestamps to count exercises across your
+              devices and determine when the daily allowance resets.
             </li>
             <li>
               <strong>Dictionary lookups:</strong> the word you look up is sent
@@ -130,15 +142,14 @@ export default function LernadoPrivacyPage() {
           step. Withdrawing consent stops future collection for this report and
           clears unsent events on this device. Events already received by PostHog
           remain subject to the <a href="#retention">retention rules below</a>.</p>
-          <p>When an AI feature calls the model, our server also sends PostHog
+          <p>When a text AI feature calls the model, our server also sends PostHog
           the feature and model used, response time, token counts when available,
           and technical status or error category. Signed-in requests use the
           account ID. Demo requests use a random request ID. For learners,
           these records contain no exercise text, dialogue or model reply.
           Only successful calls from the developer’s designated test account
           may include the instructions, messages and reply, so the developer
-          can review the model’s answers. OpenAI still receives the text needed
-          to provide the requested feature.</p>
+          can review the model’s answers.</p>
           <p>Our PostHog project discards client IP addresses from new events.
           Some early pilot events contained an IP address before we enabled this
           setting on November 6, 2026. Session replay and screenshots are disabled in PostHog.</p>
@@ -259,14 +270,10 @@ export default function LernadoPrivacyPage() {
       title: "Payments",
       content: (
         <>
-          <p>Ordinary closed-test participants receive free Premium access without
-          an activation code or a subscription. This access does not automatically
-          become a paid subscription. Designated purchase-test accounts can use
-          purchase and restore features during testing.</p>
-          <p>When purchases are available to your account, Google Play handles payment
-          and RevenueCat helps verify subscription access using your account identifier
-          and purchase information. Ordinary free closed-test access checks do not
-          require a RevenueCat subscription lookup. Subscription records held by
+          <p>Google Play handles Android subscription payments.
+          RevenueCat helps verify your access and restore purchases using your
+          account identifier and purchase information. These checks can also occur
+          when you open the app or request an AI exercise. Subscription records held by
           Google Play and RevenueCat are not automatically erased when you delete
           your Lernado account. Deletion does not cancel store renewals.</p>
         </>
@@ -288,8 +295,12 @@ export default function LernadoPrivacyPage() {
               <strong>Google</strong> — Google Sign-In and Google Play purchases,
               subscription management and payment processing.
             </li>
-            <li><strong>OpenAI</strong> — prompts, learner text and relevant learning
-              context for translations, sentence checking and mini-dialogs.
+            <li><strong>OpenAI</strong> or <strong>Xiaomi MiMo</strong> receives
+              prompts, learner text and relevant learning context for translations,
+              sentence checking and mini-dialogs, depending on the selected model.
+            </li>
+            <li><strong>AssemblyAI</strong> receives recorded audio to transcribe
+              spoken answers when you use voice input.
             </li>
             <li><strong>RevenueCat</strong> — account and purchase identifiers,
               subscription verification and purchase restoration when those features are used.
